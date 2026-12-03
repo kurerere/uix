@@ -63,6 +63,44 @@ colors:
   diff-added-bg-dark: "#15331B"
   diff-removed-dark: "#FF2C56"
   diff-removed-bg-dark: "#3C181B"
+  status-danger-solid-dark: "#DC3C3D"
+  diff-modified-light: "#98801F"
+  diff-modified-dark: "#FFD014"
+  code-fg-light: "#14181F"
+  syntax-comment-light: "#6E7685"
+  syntax-keyword-light: "#8100C2"
+  syntax-string-light: "#008000"
+  syntax-number-light: "#008080"
+  syntax-property-light: "#B80A18"
+  syntax-function-light: "#0051C2"
+  syntax-variable-light: "#B34A00"
+  code-fg-dark: "#EAECF0"
+  syntax-comment-dark: "#818998"
+  syntax-keyword-dark: "#CA7AF5"
+  syntax-string-dark: "#9EE864"
+  syntax-number-dark: "#5EEDED"
+  syntax-property-dark: "#F57A84"
+  syntax-function-dark: "#70B8FF"
+  syntax-variable-dark: "#FAAD60"
+  warm-text-light: "#141413"
+  warm-text-dark: "#FAF9F5"
+  obsidian-card: "#30302E"
+  warm-gray-50: "#FCFCFB"
+  warm-gray-100: "#F9F9F7"
+  warm-gray-200: "#F3F3F0"
+  warm-gray-300: "#EDECE8"
+  warm-gray-400: "#E1E0D9"
+  warm-gray-500: "#C3C2B7"
+  warm-gray-600: "#A5A49A"
+  warm-gray-700: "#898781"
+  warm-gray-800: "#6D6B67"
+  warm-gray-900: "#52514E"
+  warm-gray-1000: "#383835"
+  warm-gray-1100: "#20201F"
+  warm-gray-1200: "#151515"
+  warm-gray-1300: "#0B0B0B"
+  button-secondary-bg-dark: "rgba(255, 255, 255, 0.13)"
+  window-close-hover: "#E81123"
 typography:
   display:
     fontFamily: "Anthropic Serif, Georgia, Songti SC, Noto Serif CJK SC, serif"
@@ -128,6 +166,23 @@ spacing:
   xl: "16px"
   2xl: "20px"
   3xl: "32px"
+motion:
+  press-feedback:
+    duration: "60ms"
+    delay: "0ms"
+    timingFunction: "ease-out"
+  state-change:
+    duration: "120ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.32, 0.72, 0, 1)"
+  surface-enter:
+    duration: "200ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.32, 0.72, 0, 1)"
+  loading-pulse:
+    duration: "2000ms"
+    delay: "0ms"
+    timingFunction: "ease-in-out"
 components:
   button-primary:
     backgroundColor: "{colors.ink-primary}"
@@ -136,9 +191,15 @@ components:
     rounded: "{rounded.sm}"
     padding: "0 12px"
     height: "28px"
+  button-primary-dark:
+    backgroundColor: "{colors.ink-primary-dark}"
+    textColor: "{colors.canvas-dark}"
   button-primary-hover:
     backgroundColor: "{colors.ink-primary-hover}"
     textColor: "{colors.canvas-light}"
+  button-primary-hover-dark:
+    backgroundColor: "{colors.ink-primary-dark-hover}"
+    textColor: "{colors.canvas-dark}"
   button-secondary:
     backgroundColor: "{colors.ghost-hover-light}"
     textColor: "{colors.text-primary-light}"
@@ -146,15 +207,23 @@ components:
     rounded: "{rounded.sm}"
     padding: "0 12px"
     height: "28px"
+  button-secondary-dark:
+    backgroundColor: "{colors.button-secondary-bg-dark}"
+    textColor: "{colors.text-primary-dark}"
   button-ghost-hover:
     backgroundColor: "{colors.ghost-hover-light}"
     textColor: "{colors.text-primary-light}"
     rounded: "{rounded.sm}"
+  button-ghost-hover-dark:
+    backgroundColor: "{colors.ghost-hover-dark}"
+    textColor: "{colors.text-primary-dark}"
   button-icon:
     textColor: "{colors.text-secondary-light}"
     rounded: "{rounded.sm}"
-    width: "28px"
     height: "28px"
+    width: "28px"
+  button-icon-dark:
+    textColor: "{colors.text-secondary-dark}"
   nav-item-active:
     backgroundColor: "{colors.ghost-selected-light}"
     textColor: "{colors.text-primary-light}"
@@ -162,10 +231,15 @@ components:
     rounded: "{rounded.sm}"
     padding: "0 10px"
     height: "30px"
+  nav-item-active-dark:
+    backgroundColor: "{colors.ghost-selected-dark}"
+    textColor: "{colors.text-primary-dark}"
   segmented-track:
     backgroundColor: "{colors.ghost-hover-light}"
     rounded: "{rounded.md}"
     padding: "2px"
+  segmented-track-dark:
+    backgroundColor: "{colors.ghost-hover-dark}"
   segmented-thumb:
     backgroundColor: "{colors.canvas-light}"
     textColor: "{colors.text-primary-light}"
@@ -173,6 +247,9 @@ components:
     rounded: "{rounded.sm}"
     padding: "0 10px"
     height: "26px"
+  segmented-thumb-dark:
+    backgroundColor: "rgba(255, 255, 255, 0.13)"
+    textColor: "{colors.text-primary-dark}"
   input-field:
     backgroundColor: "{colors.canvas-light}"
     textColor: "{colors.text-primary-light}"
@@ -180,39 +257,58 @@ components:
     rounded: "{rounded.md}"
     padding: "0 10px"
     height: "32px"
+  input-field-dark:
+    backgroundColor: "{colors.surface-card-dark}"
+    textColor: "{colors.text-primary-dark}"
   composer-dock:
     backgroundColor: "{colors.canvas-light}"
     textColor: "{colors.text-primary-light}"
     rounded: "{rounded.xl}"
     padding: "6px 10px"
+  composer-dock-dark:
+    backgroundColor: "{colors.canvas-dark}"
+    textColor: "{colors.text-primary-dark}"
   modal-dialog:
     backgroundColor: "{colors.canvas-light}"
     textColor: "{colors.text-primary-light}"
     rounded: "{rounded.xl}"
-    width: "860px"
-    height: "630px"
+    height: "min(630px, 86vh)"
+    width: "min(860px, 86vw)"
+  modal-dialog-dark:
+    backgroundColor: "{colors.sidebar-charcoal}"
+    textColor: "{colors.text-primary-dark}"
   popover-menu:
     backgroundColor: "{colors.canvas-light}"
     textColor: "{colors.text-primary-light}"
     rounded: "{rounded.lg}"
     padding: "4px"
+  popover-menu-dark:
+    backgroundColor: "{colors.popover-slate}"
+    textColor: "{colors.text-primary-dark}"
   badge-monogram:
     backgroundColor: "{colors.surface-card-light}"
     textColor: "{colors.text-secondary-light}"
     typography: "{typography.caption}"
     rounded: "{rounded.badge}"
-    width: "20px"
     height: "20px"
+    width: "20px"
+  badge-monogram-dark:
+    backgroundColor: "{colors.surface-card-dark}"
+    textColor: "{colors.text-secondary-dark}"
   switch-track:
     backgroundColor: "{colors.border-strong-light}"
     rounded: "{rounded.full}"
-    width: "34px"
     height: "20px"
+    width: "34px"
+  switch-track-dark:
+    backgroundColor: "{colors.border-strong-dark}"
   switch-track-checked:
     backgroundColor: "{colors.focus-cobalt}"
     rounded: "{rounded.full}"
-    width: "34px"
     height: "20px"
+    width: "34px"
+  switch-track-checked-dark:
+    backgroundColor: "{colors.focus-cobalt}"
 ---
 
 # Design System: Claude Desktop
@@ -290,6 +386,10 @@ Claude Desktop 的界面哲学将桌面应用视为一件可连续使用数小�
 
 **The Tabular Numerals Rule.** 表格数据、计数、百分比、时间戳与行号一律启用等宽数字（Tabular Numerals），保证垂直扫视对齐。
 
+**The CJK Tracking Rule.** 拉丁标题的负字距不直接套用到中文；CJK 标题字距最大 `-0.01em`，正文与控件保持 `0em`，避免中文字形互相挤压。
+
+**The Font Fallback Weight Rule.** 指定字体或可变字重不可用时，先在 fallback 字族中选择最接近的字重（`510 → 500`，`580 / 590 → 600`），禁止用算法加粗或拉伸字形模拟光学字重。
+
 ## Layout
 
 桌面窗口采用弹性三栏壳层拓扑，可按产品信息架构无损裁剪为单栏、双栏或三栏：
@@ -329,9 +429,21 @@ Claude Desktop 的界面哲学将桌面应用视为一件可连续使用数小�
 - **图标几何**：全站统一使用 `15–16px` 单色线性图标，描边 `1.5–1.6px`、圆角端点与连接（Round Cap / Join），常态随次级文本色，悬停或激活切至主文本色。
 - **Diff 斜纹标识**：变更行最左侧使用 `4px` 宽 45° 细斜纹状态条（`2px` 语义色与 `2px` 行底色交替；若目标平台绘制斜纹成本高，降级为 `3px` 纯色圆角竖条）。
 
+## Motion & Micro-interaction
+
+Motion 克制而有物理确认感：按下用 `press-feedback` 在 `60ms` 内完成微缩，释放按正文所述弹簧参数回弹；面板显隐、列表展开与状态切换使用 `state-change` / `surface-enter`。骨架屏使用 `loading-pulse` 柔和呼吸。`prefers-reduced-motion` 开启时关闭位移、缩放与弹簧回弹，只保留即时状态切换。
+
+动效只能表达状态、因果与层级，不得用于装饰性循环；后台任务可以使用低对比脉冲，但必须提供静态降级。
+
+## Voice & Content Strategy
+
+文案安静、直接、面向任务：按钮使用动词短语，错误说明原因和下一步，不用全大写装饰眉标、营销式感叹或模糊确认。表格数字、计数、百分比、时间戳与行号使用等宽数字。产品术语由项目自身决定，本模板只约束语气与格式。
+
 ## Components
 
-所有交互控件共享同一套物理触感规范：按下 `60ms` 快出微缩，松开以柔和弹簧（等效物理参数 `stiffness ≈ 320, damping ≈ 20`、`450ms`）回弹；所有面板显隐与滑块位移使用 `120–200ms` 的 `cubic-bezier(0.32, 0.72, 0, 1)` 曲线，并尊重系统的减少动态效果设置。
+> Frontmatter 中未带后缀的组件 token 是浅色基准；`<name>-dark` 是对应深色变体。变体只列出相对基准变化的 color props，未列出的 typography、rounded、padding 与 size 继承同名基础组件。实现深色模式必须使用对应 `-dark` token，不得直接沿用浅色引用。
+
+组件视觉状态统一引用 frontmatter 的 `motion` tokens；以下只定义各组件的形状、状态与用途。按钮按下时的弹簧回弹可使用等效物理参数 `stiffness ≈ 320, damping ≈ 20`（约 `450ms`），但必须遵守 Motion 章节的 reduced-motion 降级。
 
 ### Buttons
 - **Character:** 轻盈克制但具备清晰物理确认感。

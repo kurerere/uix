@@ -69,6 +69,19 @@ colors:
   ghost-hover-dark: "rgba(255, 255, 255, 0.12)"
   ghost-active-dark: "rgba(255, 255, 255, 0.16)"
   backdrop-dark: "rgba(0, 0, 0, 0.50)"
+  surface-editor-dark: "#303030"
+  segmented-track-dark: "#0D0D0D"
+  switch-track-dark: "#414141"
+  solid-primary-pressed-dark: "#DCDCDC"
+  status-caution-text-light: "#916F00"
+  syntax-1-light: "#C0660D"
+  syntax-1-dark: "#FFE48C"
+  syntax-3-light: "#008635"
+  syntax-4: "#E04C91"
+  syntax-5-light: "#8046D9"
+  control-slider-light: "#767676"
+  input-danger-dark: "#BA2623"
+  text-emphasis-inverse: "#0D0D0D"
 typography:
   display:
     fontFamily: "OpenAI Sans, -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
@@ -137,6 +150,23 @@ spacing:
   xl: "16px"
   2xl: "20px"
   3xl: "24px"
+motion:
+  state-change:
+    duration: "150ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.23, 1, 0.32, 1)"
+  surface-enter:
+    duration: "300ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.19, 1, 0.22, 1)"
+  surface-exit:
+    duration: "150ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.8, 0, 0.4, 1)"
+  stream-arrival:
+    duration: "700ms"
+    delay: "0ms"
+    timingFunction: "ease-out"
 components:
   button-primary:
     backgroundColor: "{colors.solid-primary-light}"
@@ -145,9 +175,15 @@ components:
     rounded: "{rounded.lg}"
     padding: "0 12px"
     height: "32px"
+  button-primary-dark:
+    backgroundColor: "{colors.solid-primary-dark}"
+    textColor: "{colors.text-emphasis-inverse}"
   button-primary-hover:
     backgroundColor: "{colors.solid-primary-light-hover}"
     textColor: "{colors.surface-primary-light}"
+  button-primary-hover-dark:
+    backgroundColor: "{colors.solid-primary-dark-hover}"
+    textColor: "{colors.text-emphasis-inverse}"
   button-soft:
     backgroundColor: "{colors.surface-editor-light}"
     textColor: "{colors.text-emphasis-light}"
@@ -155,22 +191,32 @@ components:
     rounded: "{rounded.lg}"
     padding: "0 12px"
     height: "32px"
+  button-soft-dark:
+    backgroundColor: "{colors.surface-editor-dark}"
+    textColor: "{colors.text-emphasis-dark}"
   button-info:
     backgroundColor: "{colors.accent-blue}"
-    textColor: "{colors.surface-primary-light}"
+    textColor: "{colors.text-emphasis-light}"
     typography: "{typography.body}"
     rounded: "{rounded.lg}"
     padding: "0 12px"
     height: "32px"
+  button-info-dark:
+    backgroundColor: "{colors.accent-blue}"
+    textColor: "{colors.text-emphasis-inverse}"
   button-toolbar:
     textColor: "{colors.text-tertiary-light}"
     rounded: "{rounded.lg}"
-    width: "28px"
     height: "28px"
+    width: "28px"
+  button-toolbar-dark:
+    textColor: "{colors.text-tertiary-dark}"
   segmented-track:
     backgroundColor: "{colors.surface-editor-light}"
     rounded: "{rounded.lg}"
     padding: "2px"
+  segmented-track-dark:
+    backgroundColor: "{colors.segmented-track-dark}"
   segmented-thumb:
     backgroundColor: "{colors.surface-primary-light}"
     textColor: "{colors.text-emphasis-light}"
@@ -178,6 +224,9 @@ components:
     rounded: "{rounded.md}"
     padding: "0 10px"
     height: "26px"
+  segmented-thumb-dark:
+    backgroundColor: "{colors.surface-elevated-secondary-dark}"
+    textColor: "{colors.text-emphasis-dark}"
   input-outline:
     backgroundColor: "{colors.surface-primary-light}"
     textColor: "{colors.text-primary-light}"
@@ -185,43 +234,65 @@ components:
     rounded: "{rounded.lg}"
     padding: "0 12px"
     height: "32px"
+  input-outline-dark:
+    backgroundColor: "{colors.surface-primary-dark}"
+    textColor: "{colors.text-primary-dark}"
   composer-single-line:
     backgroundColor: "{colors.surface-primary-light}"
     textColor: "{colors.text-primary-light}"
     rounded: "{rounded.3xl}"
     padding: "8px 12px"
+  composer-single-line-dark:
+    backgroundColor: "{colors.surface-elevated-dark}"
+    textColor: "{colors.text-primary-dark}"
   composer-multiline:
     backgroundColor: "{colors.surface-primary-light}"
     textColor: "{colors.text-primary-light}"
     rounded: "{rounded.4xl}"
     padding: "12px 12px"
+  composer-multiline-dark:
+    backgroundColor: "{colors.surface-elevated-dark}"
+    textColor: "{colors.text-primary-dark}"
   menu-popover:
     backgroundColor: "{colors.surface-primary-light}"
     textColor: "{colors.text-primary-light}"
     rounded: "{rounded.2xl}"
     padding: "6px"
+  menu-popover-dark:
+    backgroundColor: "{colors.surface-elevated-dark}"
+    textColor: "{colors.text-primary-dark}"
   modal-dialog:
     backgroundColor: "{colors.surface-primary-light}"
     textColor: "{colors.text-primary-light}"
     rounded: "{rounded.xl}"
     padding: "20px"
-    width: "450px"
+    width: "min(450px, calc(100vw - 32px))"
+  modal-dialog-dark:
+    backgroundColor: "{colors.surface-elevated-dark}"
+    textColor: "{colors.text-primary-dark}"
   tooltip-pill:
     backgroundColor: "{colors.solid-primary-light}"
     textColor: "{colors.surface-primary-light}"
     typography: "{typography.label}"
     rounded: "{rounded.2xl}"
     padding: "5px 12px"
+  tooltip-pill-dark:
+    backgroundColor: "{colors.surface-elevated-secondary-dark}"
+    textColor: "{colors.text-primary-dark}"
   switch-track:
     backgroundColor: "{colors.surface-editor-light}"
     rounded: "{rounded.full}"
-    width: "32px"
     height: "19px"
+    width: "32px"
+  switch-track-dark:
+    backgroundColor: "{colors.switch-track-dark}"
   switch-track-checked:
     backgroundColor: "{colors.accent-blue}"
     rounded: "{rounded.full}"
-    width: "32px"
     height: "19px"
+    width: "32px"
+  switch-track-checked-dark:
+    backgroundColor: "{colors.accent-blue}"
 ---
 
 # Design System: Codex Desktop
@@ -267,7 +338,7 @@ Codex Desktop 代表 OpenAI 桌面端的现代通透雕塑美学（融合 **Oper
 ### Named Rules
 **The Pitch-Black Underlayer Rule.** 深色模式下，窗口外框与侧栏底层必须下沉至纯黑 `#000000`，让 `#181818` 主画布像一块悬浮雕塑面板一样自然浮出，绝不把侧栏画得比主画布更亮。
 
-**The Hairline-First Rule.** 高分屏界面优先使用 `0.5px` 发丝边勾勒按钮、菜单与浮层轮廓；只有输入框聚焦或无障碍强边界场景才加厚至 `1px–2px`。
+**The Hairline-First Rule.** 高分屏界面优先使用 `0.5px` 发丝边勾勒按钮、菜单与浮层轮廓；只有输入框聚焦或无障碍强边界场景才加厚至 `1px–2px`。在 1x 显示屏或平台不支持半像素描边时降级为 `1px`，不得直接省略边界。
 
 ## Typography
 
@@ -289,6 +360,10 @@ Codex Desktop 代表 OpenAI 桌面端的现代通透雕塑美学（融合 **Oper
 
 ### Named Rules
 **The Optical Mid-Weight Rule.** 按钮、控件标签与卡片标题使用 `510` 字重（不支持可变字重时取 `500`），表单标题与小型徽章使用 `590`（不支持时取 `600`），避免界面大片使用笨重的 `700` 粗体。
+
+**The CJK Tracking Rule.** 拉丁标题的负字距不直接套用到中文；CJK 标题字距最大 `-0.01em`，正文与控件保持 `0em`，避免中文字形互相挤压。
+
+**The Font Fallback Weight Rule.** 指定字体或可变字重不可用时，先在 fallback 字族中选择最接近的字重（`510 → 500`，`580 / 590 → 600`），禁止用算法加粗或拉伸字形模拟光学字重。
 
 ## Layout
 
@@ -325,15 +400,27 @@ Codex Desktop 代表 OpenAI 桌面端的现代通透雕塑美学（融合 **Oper
 - **圆角刻度**：`2xs 2px` · `xs 4px`（小徽章）· `sm 6px`（链接聚焦）· `md 8px`（常规小控与滑块）· `lg 10px`（工具栏按钮、常规操作按钮、主画布内角）· `xl 12px`（对话框、Popover、Electron 菜单项）· `2xl 16px`（悬浮菜单、Tooltip、浏览器对话框）· `3xl 20px`（建议卡片、单行输入坞 `22px`）· `4xl 24px`（表单弹窗、多行输入坞）· `full 9999px`（头像、开关、胶囊按钮）。
 - **胶囊内边距补偿**：胶囊形（Pill）按钮水平内边距自动乘以 `1.33×`（`--control-gutter-pill-scaling`），避免文字靠近圆弧显得局促。
 
+## Motion & Micro-interaction
+
+Motion 丝滑但不炫技：常规状态使用 `state-change`，浮层入场使用 `surface-enter`，退场使用 `surface-exit`；流式文字入场使用 `stream-arrival`。除复选框的轻微确认回弹外，不使用夸张弹跳动画。
+
+`prefers-reduced-motion` 开启时，位移、缩放、流式染色与毛玻璃伴随动画都降级为静态状态切换；信息仍必须通过颜色以外的文本、图标或形状变化传达。
+
+## Voice & Content Strategy
+
+文案简洁、技术准确、面向完成操作：按钮使用明确动词，错误直述原因与修复路径，避免营销口号和模糊确认。代码、路径、命令、时间和计数使用等宽数字。产品术语由项目自身决定，本模板只约束语气与格式。
+
 ## Components
 
-全局动效以丝滑、不炫技为准则：基础过渡 `150ms`、中速 `200ms`、舒展 `300ms`；入场使用指数平滑 `cubic-bezier(0.19, 1, 0.22, 1)` 或利落 `cubic-bezier(0.23, 1, 0.32, 1)`，退场 `cubic-bezier(0.8, 0, 0.4, 1)`，位移 `cubic-bezier(0.65, 0, 0.35, 1)`；复选框勾选可用 `cubic-bezier(0.16, 1.8, 0.3, 1)` 轻弹确认。
+> Frontmatter 中未带后缀的组件 token 是浅色基准；`<name>-dark` 是对应深色变体。变体只列出相对基准变化的 color props，未列出的 typography、rounded、padding 与 size 继承同名基础组件。实现深色模式必须使用对应 `-dark` token，不得直接沿用浅色引用。
+
+组件视觉状态统一引用 frontmatter 的 `motion` tokens；以下只定义各组件的材质、形状与状态。位移动效可使用 `cubic-bezier(0.65, 0, 0.35, 1)`，复选框勾选可使用 `cubic-bezier(0.16, 1.8, 0.3, 1)` 轻弹确认。
 
 ### Buttons
 - **Character:** 材质层次最丰富的核心控件，五档变体覆盖全场景。
 - **Shape:** 宽大圆角 `10px`（动作/工具栏按钮），常规高度 `32px`（紧凑 `28px`、微型 `24px`），图标与文本间距 `3 / 4 / 6 px`。
 - **5 Variants:**
-  - `solid`：实心高对比（Primary 浅 `#181818` / 深 `#F3F3F3`，或 Info 蓝 `#0285FF` / Danger 红 `#E02E2A`）。
+  - `solid`：实心高对比（Primary 浅 `#181818` 白字 / 深 `#F3F3F3` 深黑字）。Info 蓝 `#0285FF` 为保留品牌色相，前景使用深墨色 `#0D0D0D` 以保证对比度；浅色 Danger 红 `#E02E2A` 可配白字，深色 Danger `#FA423E` 改用深墨色前景。
   - `soft`：柔和中性底（浅 `#EDEDED` / 深 `#303030`，或各语义 `50` 档浅底），悬停深一阶。
   - `surface`：微透明底 + `1px` 内描边 + 轻空气感投影（`0 2px 8px rgba(0,0,0,0.04)`）。
   - `outline`：透明底 + `16%`（深色 `25%`）线框，悬停出现 `2%–4%` 微底。
@@ -353,7 +440,7 @@ Codex Desktop 代表 OpenAI 桌面端的现代通透雕塑美学（融合 **Oper
 - **Modal / Dialog:** 宽 `250–450px`（表单弹窗大圆角 `24px`，常规对话框 `12–16px`），内边距 `20px`；遮罩浅色 `rgba(0,0,0,0.30)` 或 `rgba(242,242,242,0.50) + blur(1px)`，深色 `rgba(0,0,0,0.50)`；高度变化时平滑过渡 `300ms`（`cubic-bezier(0.23, 1, 0.32, 1)`）。
 - **Tooltip:** 标志性 `16px` 大圆角胶囊，浅色深墨底白字（`#181818` / `#FFFFFF`）、深色亮浮层底（`#303030` / `#DFDFDF`），内边距 `5px 12px`，字距 `-0.15px`，内嵌快捷键用 `25%` 透明前景色微徽章。
 
-### Signature Patterns
+### Signature Patterns（按功能需要选用）
 - **Generous Pill Composer:** 单行态圆角 `22px`，多行展开态圆角 `24px`，底色 `surface-elevated`（浅 `#FFFFFF` / 深 `#212121`），内部操作按钮采用 `28px`（小号 `20px`）紧凑方阵，支持上方展开命令/引用托盘。
 - **Streaming Word Arrival:** 流式生成文字时，新抵达词段在 `700ms` 内由柔和信息蓝（`accent-blue`）透明淡入并过渡为正文色，赋予实时输出清晰呼吸感；关闭动态效果时直接静态呈现。
 - **User Message Bubble & Avatars:** 用户消息气泡采用极轻透明底（浅 `5%` / 深 `8%`，紧凑态浅 `#F3F3F3` / 深 `#414141`）；头像默认 `28px` 全圆角，重叠头像组使用 `3px` 主画布色镂空切边与 `-8px` 负间距。
@@ -373,4 +460,5 @@ Codex Desktop 代表 OpenAI 桌面端的现代通透雕塑美学（融合 **Oper
 - **Don't** 在浮层阴影上使用大半径正扩展重黑影；缺少负扩展与 `0.5px` 发丝边会让毛玻璃与白底卡片显得浑浊。
 - **Don't** 在暗色模式下把底层侧栏调得比主画布亮，或把 Tooltip 与弹窗背景融进同一明度层。
 - **Don't** 在静态界面滥用夸张弹跳动画；除微缩复选框确认外，面板、弹窗与高度展开均应采用指数平滑或临界阻尼无过冲曲线。
+- **Don't** 把 Composer、用户气泡、流式文字或文件集合等 Signature Patterns 当成必选模块；与需求无关时不得强行加入聊天或 AI 业务界面。
 - **Don't** 在设计规范中绑定特定框架类名，保持所有色彩、圆角、毛玻璃与动效参数可跨平台无损转译。

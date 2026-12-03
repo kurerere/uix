@@ -58,6 +58,77 @@ colors:
   faint-dark: "#90909A"
   pop-bg-dark: "rgba(38, 38, 43, 0.96)"
   scrim-dark: "rgba(0, 0, 0, 0.32)"
+  accent-preset-blue: "#2563EB"
+  accent-preset-teal: "#0D9488"
+  accent-preset-green: "#16A34A"
+  accent-preset-orange: "#EA580C"
+  accent-preset-pink: "#DB2777"
+  accent-preset-graphite: "#52525B"
+  chart-1-light: "#4F46E5"
+  chart-2-light: "#0EA5E9"
+  chart-3-light: "#10B981"
+  chart-4-light: "#F59E0B"
+  chart-5-light: "#EC4899"
+  chart-6-light: "#8B5CF6"
+  chart-7-light: "#64748B"
+  chart-1-dark: "#A5B4FC"
+  chart-2-dark: "#7DD3FC"
+  chart-3-dark: "#6EE7B7"
+  chart-4-dark: "#FCD34D"
+  chart-5-dark: "#F9A8D4"
+  chart-6-dark: "#C4B5FD"
+  chart-7-dark: "#94A3B8"
+  chart-oi-1-light: "#0072B2"
+  chart-oi-2-light: "#E69F00"
+  chart-oi-3-light: "#009E73"
+  chart-oi-4-light: "#D55E00"
+  chart-oi-5-light: "#CC79A7"
+  chart-oi-6-light: "#56B4E9"
+  chart-oi-7-light: "#64748B"
+  chart-oi-1-dark: "#56B4E9"
+  chart-oi-2-dark: "#FBBF24"
+  chart-oi-3-dark: "#2DD4BF"
+  chart-oi-4-dark: "#FB7185"
+  chart-oi-5-dark: "#E879F9"
+  chart-oi-6-dark: "#F0E442"
+  chart-oi-7-dark: "#94A3B8"
+  syntax-string-light: "#1A7F45"
+  syntax-keyword-light: "#7C3AED"
+  syntax-function-light: "#1D4ED8"
+  syntax-number-light: "#B45309"
+  syntax-variable-light: "#0E7490"
+  syntax-operator-light: "#A21CAF"
+  syntax-comment-light: "#85858D"
+  syntax-string-dark: "#98D8A4"
+  syntax-keyword-dark: "#C4B5FD"
+  syntax-function-dark: "#93C5FD"
+  syntax-number-dark: "#F2B544"
+  syntax-variable-dark: "#67E8F9"
+  syntax-operator-dark: "#F0ABFC"
+  syntax-comment-dark: "#8B8B94"
+  tray-bg-light: "#F2F2F5"
+  tray-line-light: "rgba(0, 0, 0, 0.07)"
+  tray-bg-dark: "#1B1C20"
+  tray-card-dark: "#25262C"
+  tray-inset-dark: "#212227"
+  tray-pill-dark: "#2E2F36"
+  tray-pill-hover-dark: "#383942"
+  tray-line-dark: "rgba(255, 255, 255, 0.07)"
+  hc-fg-light: "#111114"
+  hc-fg-secondary-light: "#3A3A41"
+  hc-muted-light: "#55555D"
+  hc-faint-light: "#5E5E66"
+  hc-ctl-fg-light: "#4A4A52"
+  hc-border-light: "#84848E"
+  hc-line-light: "#BDBDC6"
+  hc-fg-dark: "#F4F4F7"
+  hc-fg-secondary-dark: "#D2D2D8"
+  hc-muted-dark: "#BDBDC5"
+  hc-faint-dark: "#B4B4BC"
+  hc-ctl-fg-dark: "#C0C0C8"
+  hc-border-dark: "#77777F"
+  hc-line-dark: "#4E4E56"
+  window-close-hover: "#C42B1C"
 typography:
   kpi:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI, system-ui, sans-serif"
@@ -135,6 +206,27 @@ spacing:
   2xl: "14px"
   3xl: "16px"
   4xl: "18px"
+motion:
+  state-change:
+    duration: "160ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  surface-enter:
+    duration: "240ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.22, 1, 0.36, 1)"
+  surface-exit:
+    duration: "150ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.22, 1, 0.36, 1)"
+  theme-transition:
+    duration: "250ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.23, 1, 0.32, 1)"
+  shell-morph:
+    duration: "320ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.77, 0, 0.175, 1)"
 components:
   button-primary:
     backgroundColor: "{colors.accent-indigo-light}"
@@ -142,6 +234,9 @@ components:
     typography: "{typography.control}"
     rounded: "{rounded.sm}"
     padding: "3px 7px"
+  button-primary-dark:
+    backgroundColor: "{colors.accent-indigo-dark}"
+    textColor: "{colors.accent-indigo-fg-dark}"
   button-action:
     backgroundColor: "{colors.card-light}"
     textColor: "{colors.fg-secondary-light}"
@@ -149,18 +244,25 @@ components:
     rounded: "{rounded.sm}"
     padding: "0 10px"
     height: "27px"
+  button-action-dark:
+    backgroundColor: "{colors.card-dark}"
+    textColor: "{colors.fg-secondary-dark}"
   button-ghost:
     backgroundColor: "transparent"
     textColor: "{colors.ctl-fg-light}"
     typography: "{typography.label}"
     rounded: "{rounded.sm}"
     padding: "3px 7px"
+  button-ghost-dark:
+    textColor: "{colors.ctl-fg-dark}"
   button-icon:
     backgroundColor: "transparent"
     textColor: "{colors.muted-light}"
     rounded: "{rounded.md}"
-    width: "26px"
     height: "26px"
+    width: "26px"
+  button-icon-dark:
+    textColor: "{colors.muted-dark}"
   popup-field:
     backgroundColor: "{colors.pill-light}"
     textColor: "{colors.fg-light}"
@@ -168,19 +270,31 @@ components:
     rounded: "{rounded.sm}"
     padding: "0 5px 0 8px"
     height: "25px"
+  popup-field-dark:
+    backgroundColor: "{colors.pill-dark}"
+    textColor: "{colors.fg-dark}"
   popup-field-hover:
     backgroundColor: "{colors.pill-hover-light}"
     textColor: "{colors.fg-light}"
+  popup-field-hover-dark:
+    backgroundColor: "{colors.pill-hover-dark}"
+    textColor: "{colors.fg-dark}"
   list-card:
     backgroundColor: "{colors.card-light}"
     textColor: "{colors.fg-light}"
     rounded: "{rounded.2xl}"
+  list-card-dark:
+    backgroundColor: "{colors.card-dark}"
+    textColor: "{colors.fg-dark}"
   list-row:
     backgroundColor: "{colors.card-light}"
     textColor: "{colors.fg-light}"
     typography: "{typography.body}"
     padding: "7px 12px 7px 14px"
     height: "48px"
+  list-row-dark:
+    backgroundColor: "{colors.card-dark}"
+    textColor: "{colors.fg-dark}"
   sidebar-item-active:
     backgroundColor: "{colors.card-light}"
     textColor: "{colors.fg-light}"
@@ -188,10 +302,15 @@ components:
     rounded: "{rounded.md}"
     padding: "0 8px"
     height: "30px"
+  sidebar-item-active-dark:
+    backgroundColor: "{colors.card-dark}"
+    textColor: "{colors.fg-dark}"
   segmented-track:
     backgroundColor: "{colors.pill-light}"
     rounded: "{rounded.md}"
     padding: "2px"
+  segmented-track-dark:
+    backgroundColor: "{colors.seg-track-dark}"
   segmented-thumb:
     backgroundColor: "{colors.card-light}"
     textColor: "{colors.fg-light}"
@@ -199,6 +318,9 @@ components:
     rounded: "{rounded.badge}"
     padding: "0 10px"
     height: "22px"
+  segmented-thumb-dark:
+    backgroundColor: "{colors.seg-thumb-dark}"
+    textColor: "{colors.fg-dark}"
   input-field:
     backgroundColor: "{colors.card-light}"
     textColor: "{colors.fg-light}"
@@ -206,28 +328,43 @@ components:
     rounded: "{rounded.md}"
     padding: "0 9px"
     height: "27px"
+  input-field-dark:
+    backgroundColor: "{colors.card-dark}"
+    textColor: "{colors.fg-dark}"
   popover-picker:
     backgroundColor: "{colors.pop-bg-light}"
     textColor: "{colors.fg-light}"
     rounded: "{rounded.popover}"
-    width: "320px"
+    width: "min(320px, calc(100vw - 32px))"
+  popover-picker-dark:
+    backgroundColor: "{colors.pop-bg-dark}"
+    textColor: "{colors.fg-dark}"
   modal-dialog:
     backgroundColor: "{colors.card-light}"
     textColor: "{colors.fg-light}"
     rounded: "{rounded.modal}"
-    width: "600px"
+    width: "min(600px, calc(100vw - 32px))"
+  modal-dialog-dark:
+    backgroundColor: "{colors.card-dark}"
+    textColor: "{colors.fg-dark}"
   status-toast:
     backgroundColor: "{colors.card-light}"
     textColor: "{colors.fg-light}"
     typography: "{typography.control}"
     rounded: "{rounded.popover}"
     padding: "3px 10px"
+  status-toast-dark:
+    backgroundColor: "{colors.card-dark}"
+    textColor: "{colors.fg-dark}"
   badge-pill:
     backgroundColor: "{colors.pill-light}"
-    textColor: "{colors.muted-light}"
+    textColor: "{colors.ctl-fg-light}"
     typography: "{typography.micro}"
     rounded: "{rounded.xs}"
     padding: "1px 5px"
+  badge-pill-dark:
+    backgroundColor: "{colors.pill-dark}"
+    textColor: "{colors.ctl-fg-dark}"
 ---
 
 # Design System: Magpie Desktop
@@ -305,6 +442,10 @@ Magpie Desktop 是一套围绕 **“单一静谧底面、真实品牌标识、�
 
 **The Tabular Metrics Rule.** 一切列表数值、版本号、余额、端口地址、倒计时、配额占比与代码行号必须开启等宽数字（Tabular Numerals），保证垂直对齐与动态刷新时不产生横向晃动。
 
+**The CJK Tracking Rule.** 拉丁标题的负字距不直接套用到中文；CJK 标题字距最大 `-0.01em`，正文与控件保持 `0em`，避免中文字形互相挤压。
+
+**The Font Fallback Weight Rule.** 指定字体或可变字重不可用时，先在 fallback 字族中选择最接近的字重（`510 → 500`，`580 / 590 → 600`），禁止用算法加粗或拉伸字形模拟光学字重。
+
 ## Layout
 
 桌面壳层围绕**“一窗双态变形拓扑”**（Top Tabs ↔ Collapsible Sidebar）与**“防抖动居中内容容器”**构建，同时向下兼容系统托盘浮窗与移动端 Web 视图：
@@ -314,7 +455,7 @@ Magpie Desktop 是一套围绕 **“单一静谧底面、真实品牌标识、�
   - **顶栏标签态**：顶栏绝对居中放置无灰底轨道的分段导航胶囊，仅当前激活项显示白色/半透明浮起滑块。窗口宽度收窄时，顶栏按优先级渐进退让：先隐藏搜索图标，再折叠品牌文字仅留鸟形徽标、更新胶囊收拢为箭头图标，继而将标签从绝对居中切换为流式居中并依次收缩选项内边距（`12px → 8px → 6px → 3px`），直至允许标签条横向静默滚动。
   - **左侧边栏态**：桌面端默认宽 `212px`（视口 `≤ 859px` 时收敛为 `184px`），右缘设 `8px` 隐形拖拽调宽热区（触摸屏扩至 `24px`），右边界为 `0.5px` 垂直细线。侧栏顶部与主窗口顶栏等高（`46px` / macOS `50px`），放置与主窗口位置完全一致的侧栏折叠键与徽标；中部按分组标题（`11px`）排列 `30px` 行高的导航项，当前激活页面下方通过左缩进 `16px` 带 `1px` 垂直导轨的子列表直接展开其内部标签页（`26px` 行高）；底部固定区采用 `column-reverse` 布局（最大占比 `55%`，展开子列表时扩至 `80%`），由下往上依次锚定网关状态行、设置按钮及其向上展开的子标签。侧栏激活时，主视图顶部工具条固定悬浮到顶栏右侧空白区，使标题栏成为共享操作带。
 - **主工作区与滚动安全（Main Workspace）**：主内容区在宽屏窗口下自动居中限宽至 `1200px`（左右内边距取 `max(16px, calc(50% - 600px))`），防止超大显示器把名称与右侧控件拉成两极。主滚动区强制常驻垂直滚动槽并将滚动条宽度计入右侧安全内边距减去项（`padding-right - var(--bar)`），彻底消除展开折叠面板时页面内容向左跳动 `8px` 的闪烁；非 macOS 平台将滚动条样式统一为 `10px` 透明轨道内嵌 `3px` 留白的细圆角拇指。
-- **双栏弹窗与托盘紧凑布局**：主窗口行最小高 `48px`（内边距 `上下7px 右12px 左14px`、列距 `12px`）；托盘浮窗（`Tray Panel`）行高收紧至 `36px`（内边距 `0 12px`、列距 `10px`），页脚保留 `28px` 紧凑栏用于放置“打开主窗口”、“退出”与状态结果。视口 `≤ 600px` 时，列表行自动切换为「图标+名称在第一行 / 定宽控件列满宽折行至第二行」；移动端 Web（`≤ 760px` 或触屏 `≤ 1024px`）将主导航移至底部 `50.5px` + 安全区高度的磨砂底栏，最多平铺 5 个带 `23px` 图标的入口（超出收纳入“更多”弹出菜单）。
+- **双栏弹窗与托盘紧凑布局**：主窗口行最小高 `48px`（内边距 `上下7px 右12px 左14px`、列距 `12px`）；托盘浮窗（`Tray Panel`）行高收紧至 `36px`（内边距 `0 12px`、列距 `10px`），页脚保留 `28px` 紧凑栏用于放置“打开主窗口”、“退出”与状态结果。视口 `≤ 600px` 时，列表行自动切换为「图标+名称在第一行 / 定宽控件列满宽折行至第二行」；移动端 Web（`≤ 760px` 或触屏 `≤ 1024px`）将主导航移至底部 `50.5px` + 安全区高度的磨砂底栏，最多平铺 5 个带 `23px` 图标的入口（超出收纳入“更多”弹出菜单）；粗指针环境下所有可点按控件的最小命中区域提升至 `40×40px`，主要底部动作优先达到 `44px`。
 - **间距步进**：全局遵循 `2 / 4 / 6 / 8 / 10 / 12 / 14 / 16 / 18 px` 精密步进，卡片间距 `8–12px`，表单网格行距 `10px`、列距 `14px`。
 
 ### Named Rules
@@ -322,7 +463,7 @@ Magpie Desktop 是一套围绕 **“单一静谧底面、真实品牌标识、�
 
 **The Zero-Reflow Scrollbar Gutter Rule.** 所有可滚动页面与模态框表单正文必须始终保留滚动条轨道空间，并将实测滚动条宽度从右内边距中扣除；禁止在内容高度跨越视口临界点时动态增删滚动条导致网格列宽重排。
 
-**The Morphing Shell Rule.** 从顶栏标签切换到侧边栏布局不是两套孤立界面，而是一次由 `View Transitions` 驱动的连续形变（`320ms`，`cubic-bezier(0.77, 0, 0.175, 1)`）：侧栏整体滑入/滑出，每个页面导航标签飞越到目标位置，图标与品牌同步对齐，避免生硬切屏。
+**The Morphing Shell Rule.** 从顶栏标签切换到侧边栏布局不是两套孤立界面，而是一次连续形变（`320ms`，`cubic-bezier(0.77, 0, 0.175, 1)`）：侧栏整体滑入/滑出，每个页面导航标签飞越到目标位置，图标与品牌同步对齐，避免生硬切屏。Web 平台可使用 `View Transitions` 实现；原生平台用等效的协调过渡或分层位移动画表达同一语义。
 
 ## Elevation & Depth
 
@@ -355,9 +496,21 @@ Magpie Desktop 是一套围绕 **“单一静谧底面、真实品牌标识、�
   - **隐形左边界拖拽点阵**：可拖拽排序的列表行左侧仅在鼠标悬停、拖拽中或键盘聚焦时，于图标外侧左缘浮现 `2×3` 颗 `0.9px` 静音微点（`6×11px`），常态完全隐藏，杜绝“常驻抓手”造成的视觉噪音。
 - **平铺零圆角变体（可选的平铺窗口壳层模式）**：支持一键切换至平铺窗口管理器适配态（如 Omarchy / Hyprland 风格）——所有容器圆角统一覆写为窗口主题圆角（默认 `0px`，旋转指示器与滑块旋钮保留圆形），取消一切模糊滤镜与投影，改用主题边框色描边，并将标签转为 `0.12em` 宽字距全大写。
 
+## Motion & Micro-interaction
+
+Motion 轻量、快速且可降级：通用微交互使用 `state-change`，弹出层使用 `surface-enter` / `surface-exit`，主题切换使用 `theme-transition`，顶栏与侧栏壳层变形使用 `shell-morph`。普通按钮按下可微缩，侧边栏导航行只用底色加深，不缩放。
+
+所有动画必须响应系统减少动态效果偏好；降级时保留状态本身，用文本、形状、图标或静态高亮表达，不用位移和透明度循环。
+
+## Voice & Content Strategy
+
+文案精确、低密度、面向配置结果：标签使用短名词或动词短语，错误说明原因与修复入口，不用全大写营销标题。端口、版本、余额、配额、倒计时与代码行号使用等宽数字。产品术语由项目自身决定，本模板只约束语气与格式。
+
 ## Components
 
-全站交互控件共用轻量快响应动效语言：通用微交互采用 `--ease: cubic-bezier(0.2, 0.8, 0.2, 1)`（`160ms`）与快出软着陆 `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`；弹出框与折迭列表采用 `cubic-bezier(0.22, 1, 0.36, 1)`；主题明暗切换使用 `250ms` 全局色彩交叉渐变；普通按钮与芯片按下微缩 `scale(0.96)`，方形图标按钮按下微缩 `scale(0.90)`，而**侧边栏导航行按下绝不缩放**（改用背景加深反馈，还原原生桌面边栏触感）。所有动画必须响应系统的减少动态效果偏好。
+> Frontmatter 中未带后缀的组件 token 是浅色基准；`<name>-dark` 是对应深色变体。变体只列出相对基准变化的 color props，未列出的 typography、rounded、padding 与 size 继承同名基础组件。实现深色模式必须使用对应 `-dark` token，不得直接沿用浅色引用。
+
+组件视觉状态统一引用 frontmatter 的 `motion` tokens；以下只定义各组件的形状、状态与用途。普通按钮与芯片按下微缩 `scale(0.96)`，方形图标按钮按下微缩 `scale(0.90)`，侧边栏导航行按下不缩放。
 
 ### Buttons & Icon Controls
 - **Character:** 轻盈、边界清晰，按压瞬间有 `0.96` 干脆回弹但静态时不抢占列表视觉重心。
@@ -389,7 +542,7 @@ Magpie Desktop 是一套围绕 **“单一静谧底面、真实品牌标识、�
 
 ### Picker Popover & Side Icon Rail
 - **Character:** 从触发按钮中心（`--ox`）生长出来的磨砂搜索选择器，兼顾海量模型检索与单手分类切换。
-- **Container:** 固定宽 `320px`、最大高 `340px`、圆角 `11px`、磨砂浮层底色与高弥散阴影；弹出时带 `-6px` 纵移与 `0.94 → 1.0` 放大入场（`240ms`），关闭时快速收拢沉回按钮（`150ms`）。
+- **Container:** 宽 `min(320px, calc(100vw - 32px))`、最大高 `340px`、圆角 `11px`、磨砂浮层底色与高弥散阴影；弹出时带 `-6px` 纵移与 `0.94 → 1.0` 放大入场（`240ms`），关闭时快速收拢沉回按钮（`150ms`）。
 - **Search & Side Rail:** 顶部为 `36px` 无框搜索输入区（`1px` 淡底线，键盘输入中底线高亮强调色）；主体左侧可选挂载 `43px` 宽垂直服务商图标导轨（`31×31px` 方块项、`8px` 圆角、带滑动选框背景及悬停右侧弹出反色标签提示）；右侧列表项高 `30px`、`7px` 圆角，悬停或选中呈现微标、收藏星标、极速闪电标与对勾图标。
 
 ### KPI Strip, Tables & Progress Bars
@@ -398,11 +551,11 @@ Magpie Desktop 是一套围绕 **“单一静谧底面、真实品牌标识、�
 - **Quota Cards & Sticky Table:** 卡片内边距 `10px 12px 11px`（圆角 `10px`），多账户卡片内部用 `8px` 圆角次级底色子卡独立隔开；进度条极度克制（高 `4px`、圆角 `2px`，聚合概览条高 `3px`），触顶满额自动转为琥珀色。切换为表格视图时，首列账户标识在横向滚动中粘性固定，表头 `10.5px` 静音灰、行底 `1px` 实线分隔。
 
 ### Modals, Confirmations & Floating Toasts
-- **Modal Dialog:** 标准宽 `min(600px, 100%)`（宽敞模式按 `56vw` 弹性扩至上限 `880px`）、圆角 `14px`；内部采用固定 `48px` 顶栏（底 `1px` 线）+ 独立居中滚动表单体 + 固定 `48px` 底栏（顶 `1px` 线）三段式框架，并预留顶栏高度作为模态顶部留白与窗口拖拽条，保证弹窗打开期间依然能拖动桌面窗口。
+- **Modal Dialog:** 标准宽 `min(600px, calc(100vw - 32px))`（宽敞模式按 `56vw` 弹性扩至上限 `880px`）、圆角 `14px`；内部采用固定 `48px` 顶栏（底 `1px` 线）+ 独立居中滚动表单体 + 固定 `48px` 底栏（顶 `1px` 线）三段式框架，并预留顶栏高度作为模态顶部留白与窗口拖拽条，保证弹窗打开期间依然能拖动桌面窗口。
 - **Action Confirm:** 破坏性操作确认独立置顶弹出，宽 `min(420px, calc(100vw - 32px))`，内边距 `22px`，圆角 `14px`，明确区分次级取消键与高危实底红确认键。
 - **Floating Status Pill:** 主窗口底部不占固定页脚高度，仅当操作产生即时反馈时在视口底部居中 `18px` 处浮现 `11px` 圆角提示胶囊（内容色与卡片底按 `16%` 混色并配 `30%` 边框描边）；纯提示态透传鼠标点击不阻挡底层列表操作，错误与警告态自动开启文本可选中复制并支持多行折行（最大宽 `560px`、最大高 `40vh`）。
 
-### Signature Patterns
+### Signature Patterns（按功能需要选用）
 - **Torchlight Sidebar Hover:** 在支持 `oklab` 混色的环境下，鼠标划过侧边栏项目文字与图标时，触发以指针横坐标为圆心（`36px × 400px` 径向渐变）的聚光灯文字高亮效果，指针附近的字符被提亮至纯正主前景色，周围柔和衰减过渡 `15%`。
 - **Scroll-Unroll Accordion:** 折叠面板展开采用 `grid-template-rows: 0fr → 1fr`（`260ms` 合拢 / `340ms` 展开），动画过程中动态为容器下缘叠加 `32px` 渐隐遮罩，内部行按索引错峰延迟 `24ms` 伴随 `10px` 下滑与 `0.985 → 1.0` 微放依次落定。
 - **Update Pill with Corner Dismiss:** 顶栏更新提示表现为高 `22px` 的胶囊芯片，鼠标悬停其上时，右上角浮现一枚 `14×14px` 悬浮小圆叉按钮（外置偏移 `-9px / -3px` 避开胶囊点击热区），允许用户临时静音更新提示。
@@ -423,4 +576,6 @@ Magpie Desktop 是一套围绕 **“单一静谧底面、真实品牌标识、�
 - **Don't** 给主窗口的静态卡片或列表添加明显的投影，也不要让列表常驻显示拖拽点阵抓手（仅悬停/拖拽/聚焦时在左外缘显现）。
 - **Don't** 让侧边栏导航行在按下时产生 `scale(0.96)` 缩放，侧栏列表应通过底色加深回应点按，只有独立按钮与弹出芯片才缩放。
 - **Don't** 在主窗口底部保留常驻的空白状态页脚条浪费垂直空间——状态反馈应以浮动胶囊形态按需现身并透传非错误态点击。
+- **Don't** 把服务商图标、配置漂移、更新胶囊、托盘状态或小喜鹊吉祥物当成必选模块；与需求无关时不得强行加入代理、路由或账号额度业务界面。
+- **Don't** 把 `View Transitions`、`grid-template-rows`、`color-mix`、`backdrop-filter` 等 CSS 写法当成跨平台硬性 API；它们是 Web 实现参考，原生平台只转译等效语义并在不可用时降级。
 - **Don't** 让实心铺满矩形的第三方品牌图标按 `100%` 尺寸与线框图标混排——实心块状图标须按 `82%` 光学缩尺绘制以平衡视觉重心。

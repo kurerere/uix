@@ -57,6 +57,8 @@ colors:
   border-subtle-dark: "rgba(255, 255, 255, 0.06)"
   border-default-dark: "rgba(255, 255, 255, 0.09)"
   border-strong-dark: "rgba(255, 255, 255, 0.145)"
+  border-secondary-light: "#E4E4E7"
+  composer-alt-dark: "#141414"
 typography:
   display:
     fontFamily: "Geist Sans, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
@@ -123,6 +125,23 @@ spacing:
   2xl: "32px"
   3xl: "48px"
   4xl: "64px"
+motion:
+  state-change:
+    duration: "150ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.4, 0, 0.2, 1)"
+  surface-enter:
+    duration: "200ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.175, 0.885, 0.32, 1.1)"
+  overlay-enter:
+    duration: "300ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.175, 0.885, 0.32, 1.1)"
+  skeleton-shimmer:
+    duration: "1500ms"
+    delay: "0ms"
+    timingFunction: "ease-in-out"
 components:
   button-primary:
     backgroundColor: "{colors.ink-primary-light}"
@@ -131,6 +150,9 @@ components:
     rounded: "{rounded.sm}"
     padding: "0 12px"
     height: "32px"
+  button-primary-dark:
+    backgroundColor: "{colors.ink-primary-dark}"
+    textColor: "{colors.surface-dark}"
   button-secondary:
     backgroundColor: "{colors.surface-light}"
     textColor: "{colors.ink-primary-light}"
@@ -138,18 +160,26 @@ components:
     rounded: "{rounded.sm}"
     padding: "0 12px"
     height: "32px"
+  button-secondary-dark:
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.ink-primary-dark}"
   button-ghost:
     textColor: "{colors.text-secondary-light}"
     typography: "{typography.body}"
     rounded: "{rounded.sm}"
     padding: "6px 12px"
     height: "32px"
+  button-ghost-dark:
+    textColor: "{colors.text-secondary-dark}"
   button-submit-disabled:
     backgroundColor: "{colors.gray-100-light}"
     textColor: "{colors.gray-500-light}"
     rounded: "{rounded.sm}"
-    width: "28px"
     height: "28px"
+    width: "28px"
+  button-submit-disabled-dark:
+    backgroundColor: "{colors.gray-100-dark}"
+    textColor: "{colors.gray-500-dark}"
   promo-pill:
     backgroundColor: "{colors.surface-light}"
     textColor: "{colors.ink-primary-light}"
@@ -157,22 +187,34 @@ components:
     rounded: "{rounded.full}"
     padding: "0 8px 0 12px"
     height: "32px"
+  promo-pill-dark:
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.ink-primary-dark}"
   suggestion-chip:
     backgroundColor: "{colors.surface-light}"
     textColor: "{colors.text-secondary-light}"
     typography: "{typography.label}"
     rounded: "{rounded.full}"
     padding: "4px 12px"
+  suggestion-chip-dark:
+    backgroundColor: "{colors.gray-100-dark}"
+    textColor: "{colors.text-secondary-dark}"
   composer-card:
     backgroundColor: "{colors.surface-light}"
     textColor: "{colors.ink-primary-light}"
     rounded: "{rounded.lg}"
     padding: "12px"
-    width: "690px"
+    width: "min(690px, calc(100vw - 48px))"
+  composer-card-dark:
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.ink-primary-dark}"
   template-card:
     backgroundColor: "{colors.surface-light}"
     textColor: "{colors.ink-primary-light}"
     rounded: "{rounded.md}"
+  template-card-dark:
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.ink-primary-dark}"
 ---
 
 # Design System: v0 by Vercel
@@ -238,6 +280,10 @@ components:
 ### Named Rules
 **The Tight-Headline Rule.** `24px` 及以上标题必须施加 `-0.04em` 负字距，搭配 `600` 字重与 `1.25–1.33` 紧致行高；`14px` 以下正文与控件恢复 `0em` 字距。
 
+**The CJK Tracking Rule.** 拉丁标题的负字距不直接套用到中文；CJK 标题字距最大 `-0.01em`，正文与控件保持 `0em`，避免中文字形互相挤压。
+
+**The Font Fallback Weight Rule.** 指定字体或可变字重不可用时，先在 fallback 字族中选择最接近的字重（`510 → 500`，`580 / 590 → 600`），禁止用算法加粗或拉伸字形模拟光学字重。
+
 ## Layout
 
 采用**极简通透单栏中心焦点 + 宽松 1200/1400px 网格画廊**的现代 Web 产品结构：
@@ -246,10 +292,10 @@ components:
 - **Hero 核心构建舞台**：上方留出大面积呼吸白空间，纵向居中依次排布：
   1. 轻巧公告胶囊（`32px` 高，`9999px` 圆角，白底 + `rgba(0,0,0,0.08)` 细边）；
   2. `32px` 紧字距居中主标题；
-  3. **`690px` 居中主输入坞卡片**（`12px` 圆角，纯白底，`1px solid #C9C9C9` 明确边界，最小高 `108px`，内边距 `12px`）；
+  3. **`min(690px, calc(100vw - 48px))` 居中主输入坞卡片**（`12px` 圆角，纯白底，`1px solid #C9C9C9` 明确边界，最小高 `108px`，内边距 `12px`）；
   4. 单行居中建议胶囊芯片组 + 右侧圆形刷新图标按钮。
 - **模板与作品画廊网格**：容器最大宽度 `1200px`（工作台全屏模式可扩展至 `1400px`），左右页边距 `24px`。区块顶栏左右两端对齐（左 `24px` 标题，右分类芯片 + `Browse all >` 轻链接）；下方 3 列等宽卡片网格（`gap: 24px`，桌面 `≥ 1280px` 三列、平板 `≥ 768px` 两列、移动单列），每张预览缩略图严格采用 `16:9` 比例，底部紧跟头像 + 作品名 + 统计数据，不给整张卡片额外套厚重外框。
-- **基准间距网格**：以 `4px` 为原子步进（`4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 64 px`），区块间距 `32–48px`。
+- **基准间距网格**：以 `4px` 为原子步进（`4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 64 px`），区块间距 `32–48px`。粗指针/移动断点下可点击控件最小命中区域提升至 `40×40px`，主输入与关键 CTA 优先达到 `44px`。
 
 ### Named Rules
 **The Generous Stage Rule.** 首屏 Hero 舞台在提示词输入坞上下保留充足留白，不塞入次级营销副标题或特性卖点卡片，让用户视线在 `0.5s` 内直达输入焦点。
@@ -277,9 +323,21 @@ Geist 体系最鲜明的技术美学特征是**用双层 `box-shadow` 环绘制�
 - **圆角梯度**：微型元素 `4px` → 标准按钮、导航项与小图标键 `6px`（基础表单 `5–6px`）→ 通用组件基准与缩略图卡片 `8px` → 主提示词输入坞、对话框与大型卡片 `12px` → 特大浮层 `24px` → 公告条、建议芯片、圆形图标按钮与头像 `9999px`。
 - **线宽与图标**：边框精细克制（`1px` 透明灰边，输入坞外框可强化至 `#C9C9C9` / 深色 `#454545`），图标采用 `14–16px` 单色细线风格（描边 `1.5px`），与文本保持视觉等重。
 
+## Motion & Micro-interaction
+
+Motion 轻盈、短促、略带 Vercel 式过冲：常规状态使用 `state-change`，Popover 使用 `surface-enter`，Overlay 使用 `overlay-enter` 并伴随 `scale 0.96 → 1.0`，骨架屏使用 `skeleton-shimmer` 柔和流光。
+
+`prefers-reduced-motion` 开启时关闭过冲、缩放、位移与循环流光，骨架屏改为静态低对比占位；加载状态仍必须通过文案或静态图标可见。
+
+## Voice & Content Strategy
+
+文案极简、直接、面向构建结果：标题提出一个清晰问题，按钮使用短动词，避免营销副标题和功能卖点堆叠。空态说明能做什么，错误说明原因与下一步。统计数据与计数使用等宽数字。产品术语由项目自身决定，本模板只约束语气与格式。
+
 ## Components
 
-微动效遵循 Vercel 标志性的轻盈略微过冲曲线 `cubic-bezier(0.175, 0.885, 0.32, 1.1)`（Popover `200ms`，Overlay 伴随 `scale 0.96 → 1.0` `300ms`）；常规状态切换 `150ms cubic-bezier(0.4, 0, 0.2, 1)`；骨架屏采用 `1.5s ease-in-out infinite reverse` 柔和流光。
+> Frontmatter 中未带后缀的组件 token 是浅色基准；`<name>-dark` 是对应深色变体。变体只列出相对基准变化的 color props，未列出的 typography、rounded、padding 与 size 继承同名基础组件。实现深色模式必须使用对应 `-dark` token，不得直接沿用浅色引用。
+
+组件视觉状态统一引用 frontmatter 的 `motion` tokens；以下只定义各组件的形状、状态与用途。Overlay 可伴随 `scale 0.96 → 1.0`，骨架屏在 reduced-motion 下必须静态降级。
 
 ### Buttons
 - **Character:** 锐利干练的 6px 圆角建筑块。
@@ -298,7 +356,7 @@ Geist 体系最鲜明的技术美学特征是**用双层 `box-shadow` 环绘制�
 
 ### Inputs / Fields & Prompt Composer
 - **Standard Input:** 默认高 `40px`（小号 `32px`、大号 `48px`），圆角 `6px–8px`，`1px` 灰边，键盘聚焦呈现 Geist 双环蓝焦点（`--ds-focus-ring`）。
-- **Hero Prompt Composer:** 居中宽 `690px`、圆角 `12px`、纯白底（深 `#0A0A0A` / `#141414`）、`1px solid #C9C9C9`（深 `#2E2E2E`）清晰边框，内边距 `12px`；上方为无边框多行输入区（`14px / 20px`），底部工具栏左置紧凑 `28px` 模型选择幽灵按钮（如 `v0 Max v`），右置语音图标键与 `28×28px` 提交方键。
+- **Hero Prompt Composer:** 居中宽 `min(690px, calc(100vw - 48px))`、圆角 `12px`、纯白底（深 `#0A0A0A` / `#141414`）、`1px solid #C9C9C9`（深 `#2E2E2E`）清晰边框，内边距 `12px`；上方为无边框多行输入区（`14px / 20px`），底部工具栏左置紧凑 `28px` 模型选择幽灵按钮（如 `v0 Max v`），右置语音图标键与 `28×28px` 提交方键。
 
 ### Navigation
 - **Top Bar:** 单层水平结构，高 `64px`，左侧品牌标志 + 6 个以内扁平幽灵链接（无多余图标装饰），右侧仅保留 2 个清晰主/次动作键；移动端收折为抽屉菜单。
@@ -317,4 +375,5 @@ Geist 体系最鲜明的技术美学特征是**用双层 `box-shadow` 环绘制�
 - **Don't** 在 Hero 提示词输入坞周围堆砌营销宣传语、特性图标列或重投影卡片框。
 - **Don't** 给模板画廊的每张卡片套上厚边框白盒子并加重阴影，避免视觉臃肿。
 - **Don't** 对 `14px` 以下的正文、按钮或表格文字套用 `-0.04em` 过紧负字距，以免降低小字可读性。
+- **Don't** 把 Hero 输入坞、模板画廊或 AI 构建器信息架构当成必选模块；非 AI 构建产品只继承色彩、排版、阴影与组件视觉语言。
 - **Don't** 在规范中绑定特定框架类名，保持所有颜色、阴影环、圆角与动效曲线可无损转译到任意技术栈。

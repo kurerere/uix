@@ -52,6 +52,24 @@ colors:
   tint-secondary-dark: "rgba(255, 255, 255, 0.05)"
   tint-primary-dark: "rgba(255, 255, 255, 0.08)"
   scrim-dark: "rgba(0, 0, 0, 0.32)"
+  accent-azure-ink: "#000000"
+  hc-border-light: "#767676"
+  hc-accent-light: "#005FCC"
+  hc-red-light: "#B00020"
+  hc-green-light: "#006B3C"
+  hc-border-dark: "#A6A6A6"
+  hc-accent-dark: "#78BFFF"
+  hc-red-dark: "#FF8A8A"
+  hc-green-dark: "#7FF0B0"
+  activity-icon-surface-dark: "#EFEFEF"
+  status-red-strong: "#FF3B55"
+  status-orange-strong: "#FF773D"
+  data-yellow-light: "#A16207"
+  data-yellow-dark: "#FACC15"
+  data-pink: "#EC4899"
+  data-teal: "#14B8A6"
+  kbd-ink-light: "rgba(25, 25, 25, 0.72)"
+  kbd-ink-dark: "rgba(255, 255, 255, 0.72)"
 typography:
   display:
     fontFamily: "Inter, ui-sans-serif, system-ui, PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif"
@@ -115,31 +133,60 @@ spacing:
   lg: "12px"
   xl: "16px"
   2xl: "24px"
+motion:
+  state-change:
+    duration: "120ms"
+    delay: "0ms"
+    timingFunction: "ease-out"
+  surface-enter:
+    duration: "200ms"
+    delay: "0ms"
+    timingFunction: "cubic-bezier(0.4, 0, 0.2, 1)"
+  attention-fade:
+    duration: "1400ms"
+    delay: "0ms"
+    timingFunction: "ease-out"
+  ambient-pulse:
+    duration: "4000ms"
+    delay: "0ms"
+    timingFunction: "ease-in-out"
 components:
   activity-icon-active:
     backgroundColor: "{colors.text-primary-light}"
     textColor: "{colors.elevated-light}"
     rounded: "{rounded.md}"
-    width: "28px"
     height: "28px"
+    width: "28px"
+  activity-icon-active-dark:
+    backgroundColor: "{colors.activity-icon-surface-dark}"
+    textColor: "{colors.accent-azure-ink}"
   button-primary:
     backgroundColor: "{colors.accent-azure}"
-    textColor: "{colors.elevated-light}"
+    textColor: "{colors.accent-azure-ink}"
     typography: "{typography.body}"
     rounded: "{rounded.md}"
     padding: "0 12px"
     height: "28px"
+  button-primary-dark:
+    backgroundColor: "{colors.accent-azure-dark}"
+    textColor: "{colors.accent-azure-ink}"
   button-neutral:
     backgroundColor: "{colors.accent-neutral}"
     textColor: "{colors.elevated-light}"
     typography: "{typography.body}"
     rounded: "{rounded.full}"
-    width: "28px"
     height: "28px"
+    width: "28px"
+  button-neutral-dark:
+    backgroundColor: "{colors.accent-neutral-dark}"
+    textColor: "{colors.accent-neutral}"
   button-ghost-hover:
     backgroundColor: "{colors.tint-secondary-light}"
     textColor: "{colors.text-primary-light}"
     rounded: "{rounded.md}"
+  button-ghost-hover-dark:
+    backgroundColor: "{colors.tint-secondary-dark}"
+    textColor: "{colors.text-primary-dark}"
   tab-active:
     backgroundColor: "{colors.tint-primary-light}"
     textColor: "{colors.text-primary-light}"
@@ -147,48 +194,75 @@ components:
     rounded: "{rounded.lg}"
     padding: "0 10px"
     height: "28px"
+  tab-active-dark:
+    backgroundColor: "{colors.tint-primary-dark}"
+    textColor: "{colors.text-primary-dark}"
   session-item-active:
     backgroundColor: "{colors.tint-secondary-light}"
     textColor: "{colors.text-primary-light}"
     typography: "{typography.body}"
     rounded: "{rounded.lg}"
     padding: "6px 10px"
+  session-item-active-dark:
+    backgroundColor: "{colors.tint-secondary-dark}"
+    textColor: "{colors.text-primary-dark}"
   inset-panel:
     backgroundColor: "{colors.page-light}"
     textColor: "{colors.text-primary-light}"
     rounded: "{rounded.xl}"
+  inset-panel-dark:
+    backgroundColor: "{colors.page-dark}"
+    textColor: "{colors.text-primary-dark}"
   composer-card:
     backgroundColor: "{colors.elevated-light}"
     textColor: "{colors.text-primary-light}"
     rounded: "{rounded.xl}"
     padding: "10px 12px"
+  composer-card-dark:
+    backgroundColor: "{colors.elevated-dark}"
+    textColor: "{colors.text-primary-dark}"
   composer-banner:
     backgroundColor: "{colors.wash-light}"
     textColor: "{colors.text-primary-light}"
     typography: "{typography.label}"
     padding: "8px 12px"
+  composer-banner-dark:
+    backgroundColor: "{colors.wash-dark}"
+    textColor: "{colors.text-primary-dark}"
   dropdown-menu:
     backgroundColor: "{colors.elevated-light}"
     textColor: "{colors.text-primary-light}"
     rounded: "{rounded.xl}"
     padding: "4px"
+  dropdown-menu-dark:
+    backgroundColor: "{colors.elevated-dark}"
+    textColor: "{colors.text-primary-dark}"
   dropdown-item-active:
     backgroundColor: "{colors.tint-secondary-light}"
     textColor: "{colors.text-primary-light}"
     rounded: "{rounded.lg}"
     padding: "6px 10px"
+  dropdown-item-active-dark:
+    backgroundColor: "{colors.tint-secondary-dark}"
+    textColor: "{colors.text-primary-dark}"
   user-bubble:
     backgroundColor: "{colors.tint-secondary-light}"
     textColor: "{colors.text-primary-light}"
     typography: "{typography.body}"
     rounded: "{rounded.xl}"
     padding: "7px 12px"
+  user-bubble-dark:
+    backgroundColor: "{colors.tint-secondary-dark}"
+    textColor: "{colors.text-primary-dark}"
   kbd-cap:
     backgroundColor: "{colors.tint-tertiary-light}"
-    textColor: "{colors.text-secondary-light}"
+    textColor: "{colors.kbd-ink-light}"
     typography: "{typography.caption}"
     rounded: "{rounded.sm}"
     padding: "1px 5px"
+  kbd-cap-dark:
+    backgroundColor: "{colors.tint-tertiary-dark}"
+    textColor: "{colors.kbd-ink-dark}"
 ---
 
 # Design System: Devin Desktop
@@ -259,6 +333,10 @@ Devin Desktop 是一套面向工程与多并行任务的 **Operate** 型桌面�
 ### Named Rules
 **The Tight-Track Engineering Rule.** 标题与 `13px` 控件正文统一施加微负字距（`-0.005em` 至 `-0.015em`），压缩多栏并排时的横向松散感，同时保持等宽数字与命令输出对齐。
 
+**The CJK Tracking Rule.** 拉丁标题的负字距不直接套用到中文；CJK 标题字距最大 `-0.01em`，正文与控件保持 `0em`，避免中文字形互相挤压。
+
+**The Font Fallback Weight Rule.** 指定字体或可变字重不可用时，先在 fallback 字族中选择最接近的字重（`510 → 500`，`580 / 590 → 600`），禁止用算法加粗或拉伸字形模拟光学字重。
+
 ## Layout
 
 采用**四区模块化内嵌工作台壳层（4-Zone Modular Inset Shell）**，所有独立面板坐落在同一层外框底色（Wash）之中：
@@ -294,7 +372,7 @@ Devin Desktop 是一套面向工程与多并行任务的 **Operate** 型桌面�
 - **Inner Bevel** (Light `box-shadow: inset 1px 1px 1px rgba(0, 0, 0, 0.10)`；Dark `inset 0 -1px 1px rgba(255, 255, 255, 0.04)`)：凹陷槽或按压态微质感。
 
 ### Named Rules
-**The Half-Pixel Rim Rule.** 浮起卡片（`L2-border`）和下拉菜单在浅色模式下用 `0.5px` 极细外轮廓叠轻投影代替粗边框，确保白色卡片叠在 `#FCFCFC` 画布上边缘依然利落不发糊。
+**The Half-Pixel Rim Rule.** 浮起卡片（`L2-border`）和下拉菜单在浅色模式下用 `0.5px` 极细外轮廓叠轻投影代替粗边框，确保白色卡片叠在 `#FCFCFC` 画布上边缘依然利落不发糊；1x 显示屏或不支持半像素的原生平台降级为 `1px`，不得省略边缘。
 
 ## Shapes
 
@@ -304,14 +382,26 @@ Devin Desktop 是一套面向工程与多并行任务的 **Operate** 型桌面�
 - **两段式融合卡片**：当输入坞顶部挂载通知/变更横幅时，外层共享统一的 `12px` 圆角外框与 `L2-border` 阴影，内部仅用 `1px` `border-secondary` 水平细线切分上方浅灰横幅区（`#F8F8F8`）与下方纯白输入区（`#FFFFFF`），不拆成两张漂浮卡片。
 - **图标风格**：全站使用 `14–16px` 细线单色图标（描边 `1.5px`），文件/语言图标采用 Seti 色系映射，高辨识度而不杂乱。
 
+## Motion & Micro-interaction
+
+Motion 服务于实时工作反馈：常规状态切换使用 `state-change`，浮层与面板入场使用 `surface-enter`，新出现的关注卡片使用 `attention-fade` 短暂提示后淡出，后台运行中状态使用 `ambient-pulse` 低对比脉冲或流光。
+
+`prefers-reduced-motion` 开启时必须关闭脉冲、流光、扫字和位移动效，用静态状态徽章、文本与进度数值表达同一信息；不得因为关闭动画而丢失运行状态。
+
+## Voice & Content Strategy
+
+文案高密度、工程化、可扫描：优先使用短句、动词和具体数值；错误说明失败原因、影响范围和下一步。命令、路径、耗时、计数与变更统计使用等宽数字，不以装饰性文案占用面板空间。产品术语由项目自身决定，本模板只约束语气与格式。
+
 ## Components
 
-动效服务于实时工作反馈：骨架屏以 `50% ↔ 100%` 呼吸；后台运行中状态使用 `-200%` 流光扫字与脉冲圆点（`opacity 1 → 0.25`）；新出现的关注卡片以 `1px` 电光蓝边 + `14px` 淡蓝光晕短暂提示后自然淡出；运行中横幅外环支持 `4s` 柔和流转描边。
+> Frontmatter 中未带后缀的组件 token 是浅色基准；`<name>-dark` 是对应深色变体。变体只列出相对基准变化的 color props，未列出的 typography、rounded、padding 与 size 继承同名基础组件。实现深色模式必须使用对应 `-dark` token，不得直接沿用浅色引用。
+
+组件视觉状态统一引用 frontmatter 的 `motion` tokens；以下只定义各组件的形状、状态与用途。骨架屏、运行脉冲、流光扫字与关注卡片淡出在 reduced-motion 下必须静态降级。
 
 ### Buttons
 - **Character:** 紧凑低噪，靠层级而非体积抢眼。
 - **Shape:** 常规按钮 `6px` 圆角、高度 `26–28px`、水平内边距 `10–12px`；图标按钮 `28×28px` 正方形；输入坞主提交/停止键为 `28×28px` 正圆形实心按钮。
-- **Primary / Neutral / Ghost:** 主提交用 `Accent Azure`（`#317CFF`）白字；中性主控（如停止运行）用 `Accent Neutral`（`#363636` / `#F9F9F9`）；工具栏与面板内绝大多数辅助键采用 Ghost 态（常态无底，悬停 `tint-secondary`，激活 `tint-primary`）。
+- **Primary / Neutral / Ghost:** 主提交保留 `Accent Azure`（浅色 `#317CFF` / 深色 `#4489FF`）品牌色相，但前景使用近黑 `accent-azure-ink` 以保证对比度；中性主控（如停止运行）用 `Accent Neutral`（`#363636` / `#F9F9F9`）配反色文字；实心 Danger 红同样优先使用深前景，而不是默认白字。工具栏与面板内绝大多数辅助键采用 Ghost 态（常态无底，悬停 `tint-secondary`，激活 `tint-primary`）。
 - **Hover / Focus:** 悬停 `120ms` 淡入灰底；键盘聚焦呈现电光蓝焦点环（高对比模式下强制 `2px` 实线外框）。
 
 ### Navigation & Activity Bar
@@ -327,7 +417,7 @@ Devin Desktop 是一套面向工程与多并行任务的 **Operate** 型桌面�
 - **Style:** 独立输入框高 `32px`、`8px` 圆角、`1px` `border-primary`；行内快捷键提示嵌入文本中，使用 `4px` 圆角 `tint-tertiary` 浅底 + `1px` 细边键帽（如 `Ctrl ↵`）。
 - **Focus:** 外层聚焦边切为 `border-accent-primary`（`#317CFF` / `#49B0FF`）；复合输入坞内部文本域抑制原生焦点框，由整个 `12px` 卡片统一承接焦点态。
 
-### Signature Patterns
+### Signature Patterns（按功能需要选用）
 - **Two-Tier Docked Composer Card:** 外框 `12px` 圆角 + `L2-border` 投影；顶部可选融合式变更提示条（`Wash` 浅灰底，左置编辑图标 + `1 file changed` + 绿色 `+124`，右置 `Quick review`、`View changes` 电光蓝链接与 `×` 关闭）；下方纯白主输入区含占位提示（内嵌 `Ctrl ↵` 键帽）与底部单行控制条（左置 `+`、模板、权限状态、仓库标签；右置模型档位、环形进度、语音键与 `28px` 实心圆形停止/发送按钮）。
 - **Collapsible Execution Trace Timeline:** 折叠态单行 `12.5px` 静音色摘要（`> Worked for 4s`）；展开态为 `v Working for 34s`，左侧绘 `1px` `border-primary` 垂直导轨，内部按时间顺序列出单行截断的等宽命令输出、子步骤耗时（右对齐静音 `4.06s >`）与嵌套 `Thoughts >`，末尾衔接动态三点图腾 + 进行中动词（`Investigating`）。
 - **User Message Pill:** 右对齐轻气泡，底色 `tint-secondary`、`12px` 圆角、内边距 `7px 12px`，自然承接行内高亮命令标识，不占用整行宽度。
@@ -346,4 +436,5 @@ Devin Desktop 是一套面向工程与多并行任务的 **Operate** 型桌面�
 - **Don't** 把主交互电光蓝 `#317CFF` 铺满侧栏选中项或面板标题栏；侧栏与菜单选中一律使用 `6%–8%` 中性透明灰（`tint-secondary` / `tint-primary`）。
 - **Don't** 在单条面板内叠加多层 `L3`/`L4` 重投影卡片；内嵌面板本身是低对比度承载面，阴影只给输入坞、下拉菜单与模态浮层。
 - **Don't** 在执行过程时间线里为每一条命令套独立方框，保持左侧单一 `1px` 细竖导轨与静音等宽文本流。
+- **Don't** 把输入坞、执行轨迹、用户气泡或变更审查当成必选模块；与需求无关时不得强行加入聊天、AI 或代码审查业务界面。
 - **Don't** 在设计规范中硬编码特定框架工具类名，确保所有颜色、圆角、阴影与布局数值可直接转译到任意桌面或 Web 技术栈。
